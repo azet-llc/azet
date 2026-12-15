@@ -29,11 +29,11 @@ azet -p @shot.png "what is wrong on this screen?"
 azet -c                           # carry on the last conversation
 azet --ask                        # ask before commands that delete, push or send data out
 azet --sandbox                    # writes stay in this folder (Mac and Linux)
-azet app                          # tasks side by side in a window (Mac and Linux)
+azet app                          # tasks side by side in a window (on Windows without its terminals)
 azet doctor                       # check this computer's setup
 ```
 
-Inside azet, `/help` lists the commands you need most. Your own rules: `~/.config/azet/policy.json`. Project instructions: `AGENTS.md`. MCP servers: `azet mcp add`.
+Inside azet, `/plan` gets a plan first and changes nothing until you agree, `/undo` puts back the files azet changed (`/redo` takes that back), and `/help` lists the commands you need most. Your own rules: `~/.config/azet/policy.json`. Project instructions: `AGENTS.md`. MCP servers: `azet mcp add`.
 
 This repository holds release downloads only. azet is proprietary software of AZET LLC (see `LICENSE`); third-party components keep their own licenses (`LICENSE-pi`, `THIRD_PARTY_NOTICES.md`).
 
