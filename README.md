@@ -34,7 +34,9 @@ azet doctor                       # is everything all right?
 
 It reads PDF, Hangul (HWP, HWPX), Word, Excel, PowerPoint files and photos without the programs that made them, and makes Excel, Word, Hangul and PDF files.
 
-In a chat, `/help` shows the commands:
+Just type while it works: Enter tells it after this step, Tab when the work is done, Esc stops it. Drop files on the window, paste a picture with Ctrl+V, find a file with `@`, run a command yourself with `!`. Ctrl+O shows every step in full, `?` all the keys.
+
+`/help` shows the commands:
 
 - `/plan` shows a plan first and does nothing until you agree to it. `/goal` works on until the goal you gave is met.
 - `/undo` takes back what the last work changed, whatever changed it, files that were renamed or deleted too. `/diff` shows it, `/redo` does it again. Kept for a week.
@@ -42,7 +44,9 @@ In a chat, `/help` shows the commands:
 - `/resume <words>` finds an earlier chat by what was said in it. azet looks there too when you speak of "the quote from last month".
 - `/rewind` goes back to something you said, to say it differently. `/btw` asks something on the side while the work goes on.
 - `/review` looks over what was changed and alters nothing. `/init` writes down in `AGENTS.md` how work is done in a folder.
-- `/copy`, `/export`, `/usage`. Tab after `@` fills in a file name.
+- `/copy`, `/export`, `/status`, `/effort`, `/permission`, `/ps`.
+
+일하는 중에 그냥 적으면 됩니다. Enter 는 이 단계가 끝나면, Tab 은 일이 다 끝나면 전하고, Esc 는 멈춥니다. 파일은 창에 끌어다 놓고, 그림은 Ctrl+V 로 붙이고, `@` 로 파일을 찾습니다. `?` 를 누르면 단축키가 나옵니다.
 
 대화 중에 `/help` 를 치면 명령이 나옵니다. `/plan` 은 계획을 먼저 보여 주고 동의한 뒤에 시작하고, `/undo` 는 방금 한 일이 바꾼 파일을 이름을 바꾼 것 · 지운 것까지 그대로 되돌립니다. "지난달에 만든 견적서"처럼 말하면 지난 대화를 찾아봅니다.
 
