@@ -42,11 +42,13 @@ Just type while it works: Enter tells it after this step, Tab when the work is d
 - `/undo` takes back what the last work changed, whatever changed it, files that were renamed or deleted too. `/diff` shows it, `/redo` does it again. Kept for a week.
 - `/model` changes the model in the middle of the chat.
 - `/resume <words>` finds an earlier chat by what was said in it. azet looks there too when you speak of "the quote from last month".
-- `/rewind` goes back to something you said, to say it differently. `/btw` asks something on the side while the work goes on.
+- `/bg` leaves this chat at its work and opens another; `/resume` shows them all and what each does now. `/fork` goes on in a copy, `/tree` shows where the chat branched.
+- `/rewind` goes back to something you said, to say it differently, and takes the files back too if you like. `/btw` asks something on the side while the work goes on.
+- `/agents` opens the helpers: what each was told, did and said. You can tell one more while it works.
 - `/review` looks over what was changed and alters nothing. `/init` writes down in `AGENTS.md` how work is done in a folder.
 - `/copy`, `/export`, `/status`, `/effort`, `/permission`, `/ps`.
 
-일하는 중에 그냥 적으면 됩니다. Enter 는 이 단계가 끝나면, Tab 은 일이 다 끝나면 전하고, Esc 는 멈춥니다. 파일은 창에 끌어다 놓고, 그림은 Ctrl+V 로 붙이고, `@` 로 파일을 찾습니다. `?` 를 누르면 단축키가 나옵니다. 일이 끝나면 마지막 줄에 바뀐 파일, 끝에 돌려 확인한 결과, 되돌리는 법이 나옵니다.
+일하는 중에 그냥 적으면 됩니다. Enter 는 이 단계가 끝나면, Tab 은 일이 다 끝나면 전하고, Esc 는 멈춥니다. 파일은 창에 끌어다 놓고, 그림은 Ctrl+V 로 붙이고, `@` 로 파일을 찾습니다. `?` 를 누르면 단축키가 나옵니다. 일이 끝나면 마지막 줄에 바뀐 파일, 끝에 돌려 확인한 결과, 되돌리는 법이 나옵니다. `/bg` 를 치면 하던 일은 그대로 두고 다른 대화를 열 수 있고, `/resume` 에 모든 대화와 지금 하는 일이 보입니다.
 
 대화 중에 `/help` 를 치면 명령이 나옵니다. `/plan` 은 계획을 먼저 보여 주고 동의한 뒤에 시작하고, `/undo` 는 방금 한 일이 바꾼 파일을 이름을 바꾼 것 · 지운 것까지 그대로 되돌립니다. "지난달에 만든 견적서"처럼 말하면 지난 대화를 찾아봅니다.
 
