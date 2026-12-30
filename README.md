@@ -7,9 +7,11 @@
 [한국어로 읽기](README.ko.md)
 
 ```
-> Put the invoices in this folder into one spreadsheet, with a total for each supplier
+> Put the invoices in this folder into one spreadsheet,
+  with a total for each supplier
 
-  I put all 12 invoices into one spreadsheet: invoices_summary.xlsx, saved in the same folder.
+  I put all 12 invoices into one spreadsheet: invoices_summary.xlsx,
+  saved in the same folder.
 
   Supplier               Invoices    Total due
   Blue Harbor Roasters          3    $1,949.40
@@ -18,8 +20,9 @@
   Northside Dairy               3      $544.20
   Total                        12    $5,678.79
 
-  I checked each invoice's line amounts against its subtotal, and subtotal plus tax
-  against its total due; every one matched what the invoice states.
+  I checked each invoice's line amounts against its subtotal,
+  and subtotal plus tax against its total due; every one matched
+  what the invoice states.
 ```
 
 A real run on 12 sample invoices, shortened. It took 84 seconds. Every row in the spreadsheet names the PDF it came from, and the supplier totals are live formulas.
