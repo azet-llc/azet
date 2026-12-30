@@ -1,31 +1,31 @@
 # AZET Harness
 
-**Give it a folder of invoices. Get back one spreadsheet.**
+**Go home. The spreadsheet, the quote and the replies will be done.**
 
-`azet` is an AI that does your computer work. Say what you need in one line. It opens the files, does the job, checks the result and shows you every change. Forms, reports, replies and code too. For Mac, Windows and Linux, by AZET LLC.
+Chatbots talk. AZET works like a person. Leave it the whole list: spreadsheets, quotes, replies, forms, files, research, code. It does each job, checks it and shows you every change. It remembers how you like things done, so it gets smarter every day. For Mac, Windows and Linux, by AZET LLC.
 
 [한국어로 읽기](README.ko.md)
 
 ```
-> Put the invoices in this folder into one spreadsheet,
-  with a total for each supplier
+> I'm heading home. Please have these done by morning:
+  1. Put the invoices folder into one spreadsheet, with a total for each supplier
+  2. Write a quote for Cedar Dental: 40 box lunches at $12 each
+  3. Draft replies to the three emails in the mail folder
+  4. Fill in vendor-form.docx from shop.txt
+  5. Sort the downloads folder into a folder for each month
 
-  I put all 12 invoices into one spreadsheet: invoices_summary.xlsx,
-  saved in the same folder.
+  All five jobs are finished and saved in the work folder.
 
-  Supplier               Invoices    Total due
-  Blue Harbor Roasters          3    $1,949.40
-  Cedar Paper Co.               3    $2,184.03
-  Ironwood Equipment            3    $1,001.16
-  Northside Dairy               3      $544.20
-  Total                        12    $5,678.79
-
-  I checked each invoice's line amounts against its subtotal,
-  and subtotal plus tax against its total due; every one matched
-  what the invoice states.
+  invoices-summary.xlsx    12 invoices, 4 suppliers, $5,678.79
+  quote-cedar-dental.docx  $480 + 8% tax = $518.40, in your usual quote style
+  replies                  three drafts, nothing sent
+  vendor-form.docx         all six boxes filled
+  downloads                11 files into October, November and December
 ```
 
-A real run on 12 sample invoices, shortened. It took 84 seconds. Every row in the spreadsheet names the PDF it came from, and the supplier totals are live formulas.
+The café is made up, the work is real, and the answer is shortened. We left azet these five jobs six times, in English and in Korean. All thirty came out right, in 1½ to 5 minutes a time.
+
+Your computer stays awake while azet works. It never pays, sends or permanently deletes anything you didn't ask for: if it needs a yes, it waits for you.
 
 ## Install
 
@@ -66,7 +66,7 @@ Type `/` in a chat to see all the commands. The ones you'll use most:
 - `/rewind` goes back to an earlier message, and can take your files back with it. `/fork` continues in a copy.
 - `/model` switches models in the middle of a chat.
 
-## It learns how you work
+## Smarter every day
 
 Tell it once how you write a quote: the customer's name in capitals, tax on its own line, "Valid for 14 days" at the bottom. The next quote comes out that way, in any folder, without a reminder. The same goes for how you name files, who your customers are and how you like things done.
 
