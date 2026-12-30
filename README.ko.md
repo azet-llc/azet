@@ -74,12 +74,30 @@ PDF, 한글(HWP · HWPX), 워드, 엑셀, 파워포인트 파일과 사진을 �
 
 기억은 홈 폴더의 `AZET/memory` 에 글 파일로 남아요. 언제든 보고, 고치고, 지울 수 있어요.
 
+## 쓰던 앱 연결하기
+
+대화에 말하면 돼요. "내 노션을 연결해서 다음 주 예약을 엑셀로 정리해 줘. 날마다 손님이 몇 명인지도." 무엇을 연결하는지 azet 이 먼저 보여 주고, 「네」 하고 그 앱의 화면에서 로그인하면 하던 일을 바로 이어서 해요. 다음부터는 어느 대화에서나 쓸 수 있어요.
+
+Claude Code 같은 다른 AI 도구에 맞춰 나온 스킬, 플러그인, MCP 서버도 여기서 써요.
+
+```sh
+azet add notion                             # 이름만 적으면 되는 앱과 서비스 44곳
+azet add anthropics/skills pdf              # GitHub 에 있는 스킬과 플러그인
+azet add npx -y @playwright/mcp@latest      # 도구 서버를 켜는 명령이나 주소
+azet add npx skills add obra/superpowers    # 다른 도구의 설명에 나온 설치 줄, 그 앞에 azet add
+azet add                                    # 지금 연결된 것과 이름 전부 보기
+azet remove notion                          # 다시 빼고, 이 컴퓨터의 로그인도 지우기
+```
+
+같이 들어오는 프로그램은 넣기 전에 하나하나 보여 드려요. 그 프로그램은 내 컴퓨터에서 내가 할 수 있는 일을 다 할 수 있으니, 믿는 곳의 것만 넣으세요.
+
 ## 다른 회사 모델 쓰기
 
 처음에는 AZET AI 로 일해요. 내 키가 있으면 OpenAI, Anthropic, Google, OpenRouter 등 26곳의 모델과 Ollama, LM Studio, 내 서버도 골라 쓸 수 있어요.
 
 ```sh
-azet login openai                 # anthropic, google, xai, openrouter, ollama … 도 같아요
+azet login openai                 # 키를 붙여 넣거나, 엔터를 눌러 ChatGPT 요금제로 로그인
+azet login anthropic              # google, xai, openrouter, ollama … 도 같아요
 azet models                       # 고를 수 있는 모델 보기
 azet --model openai/gpt-6.2-sol   # 이 대화는 이 모델로
 ```

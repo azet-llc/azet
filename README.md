@@ -72,12 +72,30 @@ Tell it once how you write a quote: the customer's name in capitals, tax on its 
 
 What it remembers is kept as plain text in the `AZET/memory` folder in your home folder. You can read it, change it or delete it.
 
+## Connect your apps
+
+Say it in the chat: "Connect my Notion, then put next week's bookings into a spreadsheet, with the guests for each day." azet shows you what it's about to connect, you say yes and sign in on the app's own page, and it goes straight on with the job. After that it's there in every chat.
+
+Skills, plugins and MCP servers made for Claude Code and other AI tools work here too:
+
+```sh
+azet add notion                             # one of 44 apps and services it knows by name
+azet add anthropics/skills pdf              # skills and plugins from GitHub
+azet add npx -y @playwright/mcp@latest      # a tool server, by its command or its address
+azet add npx skills add obra/superpowers    # the install line from a README, with azet add in front
+azet add                                    # what you have connected, and all the names
+azet remove notion                          # take one off again, and sign out of it here
+```
+
+Notion, Stripe, PayPal, Square, Airtable, Canva, Dropbox, Calendly, monday.com, ClickUp, Todoist, Linear, Typeform, Klaviyo, Intercom, Zapier, Miro, Wix and Webflow all connect by name. azet shows you every program that a skill or a server brings before you say yes. Those programs can do whatever you can on your computer, so add only what you trust.
+
 ## Use other companies' models
 
 AZET AI works right away. With your own key you can also use models from 26 other companies, including OpenAI, Anthropic, Google and OpenRouter, plus Ollama, LM Studio or a server of your own.
 
 ```sh
-azet login openai                 # or anthropic, google, xai, openrouter, ollama …
+azet login openai                 # paste your key, or press Enter to sign in with your ChatGPT plan
+azet login anthropic              # or google, xai, openrouter, ollama …
 azet models                       # list the models you can use
 azet --model openai/gpt-6.2-sol   # use this one for this chat
 ```
@@ -90,7 +108,7 @@ azet never does these four things unless you ask for them: pay or order somethin
 
 - Your rules for what may run and what never may: `~/.config/azet/policy.json`
 - Instructions for a folder: `AGENTS.md`
-- Your MCP servers: `azet mcp`. azet can also write a short program that calls them many times over, like sixty orders looked up and added in one go
+- Your MCP servers: `azet mcp` tries each one. azet can also write a short program that calls them many times over, like sixty orders looked up and added in one go
 - Your hooks, in Claude Code's format: `~/.config/azet/hooks.json`. A hook can stop a step or add to it. Hooks that rewrite a step (`updatedInput`) aren't supported yet
 - For scripts: `azet -p --json` streams events, and `azet -p --schema shape.json` answers in JSON that matches your schema
 - What we receive: usage counts, and error messages with names, addresses and numbers masked. Never your words or files. Turn it off with `azet telemetry off`
