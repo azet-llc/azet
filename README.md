@@ -48,6 +48,7 @@ azet -p "…"                       # do one task, print the answer and exit
 azet -c                           # continue the last chat in this folder
 azet diff | undo | redo           # show the last changes here, undo them, redo them
 azet review                       # review the changes here without touching anything
+azet -w login-fix                 # work in a Git checkout of its own, so jobs side by side never mix
 azet --read-only                  # look but change nothing
 azet --sandbox                    # change files in this folder only
 azet doctor                       # check that everything works
@@ -65,6 +66,25 @@ Type `/` in a chat to see all the commands. The ones you'll use most:
 - `/btw` asks a side question while the work keeps going. `/agents` shows the helpers azet started and lets you message them.
 - `/rewind` goes back to an earlier message, and can take your files back with it. `/fork` continues in a copy.
 - `/model` switches models in the middle of a chat.
+
+## In your repository
+
+Open several jobs at once, get a pull request out of each, and do the merge yourself. [Guide for developers](https://azet.io/products/harness-code)
+
+```sh
+azet -w login-fix "…"             # a checkout of its own for this job (-w "#12": a pull request)
+azet commit                       # commit what was done here, and only that
+azet pr                           # open a pull request, or bring the open one up to date
+azet watch                        # look after it until the merge: failed checks, reviews, conflicts
+azet review 12                    # review pull request 12 without touching anything
+azet from claude                  # carry on your last Claude Code chat in this folder (or: codex)
+azet servers                      # servers that stay on when azet is closed: start shop "npm run dev", log, stop
+```
+
+- azet reads `AGENTS.md` and `CLAUDE.md`, and the skills, commands and helpers in `.claude`. MCP servers and hooks that a repository brings run once you've seen them and said yes: `azet trust`. The checkout of a pull request is asked about separately.
+- It never merges or approves. While a pull request is quiet, `azet watch` uses no credit.
+- Keep a `REVIEW.md` on your default branch to say what a review should look at.
+- On GitHub Actions, azet can review every new pull request. The [workflow](https://azet.io/products/harness-code#auto) is ready to copy.
 
 ## Smarter every day
 
@@ -104,12 +124,15 @@ One model can lead while the helpers run on another: `{ "model": "azet", "helper
 
 ## You stay in charge
 
-azet never does these four things unless you ask for them: pay or order something, send or post something, delete something for good, or give away a password or key. If it wrote the message itself, or found a price you haven't seen, it shows you first. Keys that azet works with are masked before a model reads the file or output they appear in.
+azet never does these four things unless you ask for them: pay or order something, send or post something, delete something for good, or give away a password or key. If it wrote the message itself, or found a price you haven't seen, it shows you first. It also doesn't end a program somebody else is running, or go looking for a sign-in you didn't point it to.
+
+Keys and passwords, azet's own and your project's, are hidden before a model reads the file or output they appear in. When azet edits a line of your `.env` or uses it in a command, it puts the real value back.
 
 - Your rules for what may run and what never may: `~/.config/azet/policy.json`
 - Instructions for a folder: `AGENTS.md`
 - Your MCP servers: `azet mcp` tries each one. azet can also write a short program that calls them many times over, like sixty orders looked up and added in one go
-- Your hooks, in Claude Code's format: `~/.config/azet/hooks.json`. A hook can stop a step or add to it. Hooks that rewrite a step (`updatedInput`) aren't supported yet
+- Your hooks, in Claude Code's format: `~/.config/azet/hooks.json`. A hook can stop a step, rewrite it (`updatedInput`), have you asked first or add to it
+- Keys in environment variables stay out of the shell. Name the ones a command needs: `AZET_ENV=NPM_TOKEN azet`
 - For scripts: `azet -p --json` streams events, and `azet -p --schema shape.json` answers in JSON that matches your schema
 - What we receive: usage counts, and error messages with names, addresses and numbers masked. Never your words or files. Turn it off with `azet telemetry off`
 

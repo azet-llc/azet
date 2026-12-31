@@ -50,6 +50,7 @@ azet -p "…"                       # 한 가지만 하고 답을 적은 뒤 끝
 azet -c                           # 이 폴더의 마지막 대화 이어서 하기
 azet diff | undo | redo           # 마지막에 바뀐 것 보기 | 되돌리기 | 다시 하기
 azet review                       # 바뀐 것을 검토만 하기
+azet -w login-fix                 # Git 작업본을 따로 꺼내서 하기(동시에 시켜도 안 섞여요)
 azet --read-only                  # 보기만 하고 아무것도 안 바꾸기
 azet --sandbox                    # 이 폴더 안의 파일만 바꾸기
 azet doctor                       # 모두 괜찮은지 살펴보기
@@ -67,6 +68,25 @@ PDF, 한글(HWP · HWPX), 워드, 엑셀, 파워포인트 파일과 사진을 �
 - `/btw` 는 일하는 중에 잠깐 물어볼 때 써요. `/agents` 는 도우미가 무엇을 하는지 보여 주고, 더 시킬 수도 있어요.
 - `/rewind` 는 앞의 말로 돌아가요. 파일도 같이 되돌릴 수 있어요. `/fork` 는 복사본에서 이어 가요.
 - `/model` 은 대화 중에 모델을 바꿔요.
+
+## 코드 저장소에서
+
+여러 일을 동시에 시키고, 일마다 풀 리퀘스트를 받고, 병합만 하세요. [개발자 안내서](https://azet.io/products/harness-code-ko)
+
+```sh
+azet -w login-fix "…"             # 이 일만의 작업본에서 하기(-w "#12": 풀 리퀘스트)
+azet commit                       # 여기서 한 일만 커밋하기
+azet pr                           # 풀 리퀘스트 올리기. 열려 있으면 고쳐 쓰기
+azet watch                        # 병합될 때까지 챙기기: 실패한 검사, 리뷰, 충돌
+azet review 12                    # 12번 풀 리퀘스트를 읽기만 하고 검토하기
+azet from claude                  # 이 폴더에서 Claude Code 와 하던 일 이어서 하기(codex 도 돼요)
+azet servers                      # azet 을 닫아도 남는 서버: start shop "npm run dev", log, stop
+```
+
+- `AGENTS.md` 와 `CLAUDE.md`, `.claude` 의 스킬 · 명령 · 도우미를 읽어요. 저장소에 든 MCP 서버와 훅은 한 번 보고 켜요: `azet trust`. 풀 리퀘스트를 꺼낸 작업본은 따로 여쭤봐요.
+- 병합과 승인은 하지 않아요. 풀 리퀘스트가 조용하면 `azet watch` 는 크레딧을 쓰지 않아요.
+- 검토할 때 볼 것은 기본 브랜치의 `REVIEW.md` 에 적어 두세요.
+- GitHub Actions 에서 새 풀 리퀘스트마다 검토를 받을 수 있어요. [설정 파일](https://azet.io/products/harness-code-ko#auto)을 그대로 복사하세요.
 
 ## 날마다 더 똑똑해져요
 
@@ -106,11 +126,15 @@ azet --model openai/gpt-6.2-sol   # 이 대화는 이 모델로
 
 ## 정하는 건 나
 
-결제나 주문, 보내거나 올리기, 아주 지우기, 비밀번호나 키 알려 주기. 이 네 가지는 시키신 것만 해요. 보낼 글을 azet 이 썼거나 처음 보는 가격이 나오면 먼저 보여 드려요. 일할 때 쓰는 키는 모델이 읽기 전에 가려요.
+결제나 주문, 보내거나 올리기, 아주 지우기, 비밀번호나 키 알려 주기. 이 네 가지는 시키신 것만 해요. 보낼 글을 azet 이 썼거나 처음 보는 가격이 나오면 먼저 보여 드려요. 남이 돌리고 있는 프로그램을 말없이 끄지 않고, 알려 주지 않은 로그인을 찾아다니지도 않아요.
+
+azet 의 키와 내 프로젝트의 키 · 비밀번호는 모델이 읽기 전에 가려요. `.env` 의 그 줄을 고치거나 명령에 쓸 때는 azet 이 진짜 값을 넣어요.
 
 - 해도 되는 것과 절대 안 되는 것 정하기: `~/.config/azet/policy.json`
 - 폴더마다 일하는 법: `AGENTS.md`
 - 내 도구 서버(MCP): `azet mcp`
+- 훅은 Claude Code 형식 그대로: `~/.config/azet/hooks.json`. 단계를 막거나, 고쳐 쓰거나(`updatedInput`), 먼저 여쭤보게 하거나, 말을 보탤 수 있어요
+- 환경 변수에 든 키는 셸에서 빼 둬요. 명령에 필요한 것은 이름을 적어 주세요: `AZET_ENV=NPM_TOKEN azet`
 - 우리에게 오는 것은 쓴 횟수와, 이름 · 주소 · 숫자를 가린 오류 문구뿐이에요. 하신 말과 파일은 보내지 않아요. 끄기: `azet telemetry off`
 
 하루에 한 번 스스로 새 판으로 바뀌어요(`AZET_NO_UPDATE=1` 로 꺼요). 지우기: `azet uninstall`
