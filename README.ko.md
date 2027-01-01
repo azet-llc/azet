@@ -35,7 +35,7 @@ azet 이 일하는 동안에는 컴퓨터가 잠들지 않아요. 결제, 발송
 | Windows | [azet-setup.exe](https://azet.io/get/harness?on=win) | `irm https://azet.io/install.ps1 \| iex` |
 | Linux, WSL | | `curl -fsSL https://azet.io/install.sh \| sh` |
 
-Homebrew: `brew install azet-llc/tap/azet`. npm: `npm install -g azet-cli`, 한번 써 보려면 `npx azet-cli`.
+Homebrew: `brew install azet-llc/tap/azet`. npm: `npm install -g azet-cli`, 한번 써 보려면 `npx azet-cli`. Alpine 에서는 `apk add bash git` 을 먼저 치세요. ARM 윈도우에도 깔려요.
 
 내 홈 폴더에만 설치되고 비밀번호를 묻지 않아요. 처음에는 가입 없이 작은 무료 크레딧으로 시작해요(네트워크마다 한 번). 창으로 쓰고 싶으면 [AZET Desktop](https://azet.io/download)을 받으세요. 브라우저가 들어 있고 폰에서도 이어져요.
 
@@ -68,6 +68,7 @@ PDF, 한글(HWP · HWPX), 워드, 엑셀, 파워포인트 파일과 사진을 �
 - `/loop 10분마다 배포가 끝났는지 봐 줘` 는 대화를 열어 둔 동안 정한 시간마다 되풀이해요. 기다리는 동안에는 크레딧을 쓰지 않고, 그 사이에도 이야기할 수 있어요.
 - `/bg` 는 하던 일을 그대로 두고 다른 대화를 열어요. `/resume` 에 모든 대화와 지금 하는 일이 보이고, `/resume 견적서` 처럼 치면 지난 대화를 찾아요.
 - `/btw` 는 일하는 중에 잠깐 물어볼 때 써요. `/agents` 는 도우미가 무엇을 하는지 보여 주고, 더 시킬 수도 있어요.
+- `/phone` 은 하던 대화를 휴대폰에서 이어 가요. 나온 그림을 카메라로 비추면 돼요. `/share` 는 대화를 30일 동안 읽을 수 있는 링크를 만들어요. 둘 다 내 컴퓨터에서 잠가서 보내고, 푸는 열쇠는 저희 서버로 오지 않아요.
 - `/rewind` 는 앞의 말로 돌아가요. 파일도 같이 되돌릴 수 있어요. `/fork` 는 복사본에서 이어 가요.
 - `/model` 은 대화 중에 모델을 바꿔요.
 
@@ -85,11 +86,12 @@ azet from claude                  # 이 폴더에서 Claude Code 와 하던 일 
 azet servers                      # azet 을 닫아도 남는 서버: start shop "npm run dev", log, stop
 ```
 
+- `/cloud 결제 테스트를 보강해 줘` 는 커밋된 것의 사본과 함께 일을 AZET 클라우드에 맡겨요. 노트북을 덮어도 계속하고, 고친 것은 새 브랜치로 돌아와요. GitHub 이 없어도 돼요. [클라우드에 있는 것](https://azet.io/products/harness-code-ko#away)
 - `AGENTS.md` 와 `CLAUDE.md`, `.claude` 의 스킬 · 명령 · 도우미를 읽어요. 저장소에 든 MCP 서버와 훅은 한 번 보고 켜요: `azet trust`. 풀 리퀘스트를 꺼낸 작업본은 따로 여쭤봐요.
 - 팀이 `.claude/settings.json` 의 `deny` 와 `ask` 에 적어 둔 것을 지켜요. 도우미는 제 파일에 적힌 도구만 써요. `allow` 는 가져오지 않아요. 허락은 직접 하시면 돼요.
 - 만든 화면은 이 컴퓨터의 Chrome 이나 Edge 로 직접 눌러 봐요. 폰 크기와 컴퓨터 크기로 열어 손님이 하듯 누르고 적으면서, 덮여서 안 눌리는 단추, 눌러도 아무 일이 없는 단추, 화면에 안 보이는 오류를 찾아요.
 - 병합과 승인은 하지 않아요. 풀 리퀘스트가 조용하면 `azet watch` 는 크레딧을 쓰지 않아요.
-- GitLab 에서는 `azet pr` 이 병합 요청을 올리고 `azet review 12` 가 그것을 읽어요. 따로 깔 것은 없어요. `azet watch` 는 GitHub 에서만 돼요. 병합 요청마다 검토를 받으려면: [.gitlab-ci.yml](https://azet.io/products/harness-code-ko#auto)
+- GitLab 에서는 `azet pr` 이 병합 요청을 올리고 `azet review 12` 가 그것을 읽어요. 따로 깔 것은 없어요. `azet watch` 는 `glab` 에 로그인돼 있으면 거기서도 돼요. 병합 요청마다 검토를 받으려면: [.gitlab-ci.yml](https://azet.io/products/harness-code-ko#auto)
 - 검토할 때 볼 것은 기본 브랜치의 `REVIEW.md` 에 적어 두세요.
 - `/security-review` 는 바뀐 것에서 남이 해를 끼칠 수 있는 곳만 찾아요. 될 수 있으면 내 컴퓨터에서 직접 해 봐요.
 - Zed, 젯브레인, Neovim 에서는 `azet acp` 로 편집기 안에서 일해요. 읽는 파일, 고친 곳, 명령의 출력이 그 자리에 보여요. [넣는 법](https://azet.io/integrations#editor)
@@ -139,10 +141,10 @@ azet --model openai/gpt-6.2-sol   # 이 대화는 이 모델로
 
 azet 의 키와 내 프로젝트의 키 · 비밀번호는 모델이 읽기 전에 가려요. `.env` 의 그 줄을 고치거나 명령에 쓸 때는 azet 이 진짜 값을 넣어요.
 
-- 해도 되는 것과 절대 안 되는 것 정하기: `~/.config/azet/policy.json`. 여기에 `"hosts": ["registry.npmjs.org", "*.github.com"]` 을 적으면 `azet --sandbox` 는 그 주소에만 접속해요. Claude Code 에 적어 둔 `allowedDomains` 도 지켜요. 윈도우에서는 azet 의 도구만 지켜요.
+- 해도 되는 것과 절대 안 되는 것 정하기: `~/.config/azet/policy.json`. 여기에 `"hosts": ["registry.npmjs.org", "*.github.com"]` 을 적으면 `azet --sandbox` 는 그 주소에만 접속해요. Claude Code 에 적어 둔 `allowedDomains` 도 지켜요. 윈도우에서는 `HTTPS_PROXY` 를 따르지 않는 프로그램까지는 막지 못해요.
 - 폴더마다 일하는 법: `AGENTS.md`
 - 내 도구 서버(MCP): `azet mcp`
-- 훅은 Claude Code 형식 그대로: `~/.config/azet/hooks.json`. 단계를 막거나, 고쳐 쓰거나(`updatedInput`), 먼저 여쭤보게 하거나, 말을 보탤 수 있어요
+- 훅은 Claude Code 형식 그대로: `~/.config/azet/hooks.json`. 명령, 주소, 모델에게 묻는 말 가운데 무엇이든 훅이 돼요. 단계를 막거나, 고쳐 쓰거나(`updatedInput`), 먼저 여쭤보게 하거나, 말을 보탤 수 있어요
 - 회사 네트워크에서는 `HTTPS_PROXY` 를 거쳐 나가고, 컴퓨터가 믿는 인증서를 믿어요
 - 환경 변수에 든 키는 셸에서 빼 둬요. 명령에 필요한 것은 이름을 적어 주세요: `AZET_ENV=NPM_TOKEN azet`
 - 우리에게 오는 것은 쓴 횟수와, 이름 · 주소 · 숫자를 가린 오류 문구뿐이에요. 하신 말과 파일은 보내지 않아요. 끄기: `azet telemetry off`

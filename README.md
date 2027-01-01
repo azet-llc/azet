@@ -35,7 +35,7 @@ Your computer stays awake while azet works. It never pays, sends or permanently 
 | Windows | [azet-setup.exe](https://azet.io/get/harness?on=win) | `irm https://azet.io/install.ps1 \| iex` |
 | Linux, WSL | | `curl -fsSL https://azet.io/install.sh \| sh` |
 
-Homebrew: `brew install azet-llc/tap/azet`. npm: `npm install -g azet-cli`, or `npx azet-cli` to try it.
+Homebrew: `brew install azet-llc/tap/azet`. npm: `npm install -g azet-cli`, or `npx azet-cli` to try it. On Alpine, run `apk add bash git` first. Windows on ARM works too.
 
 It installs into your home folder without a password. You don't need an account to start: the first run comes with a small free credit, once per network. If you'd rather have a window, a built-in browser and your phone along, get [AZET Desktop](https://azet.io/download).
 
@@ -66,6 +66,7 @@ Type `/` in a chat to see all the commands. The ones you'll use most:
 - `/loop 10m is the deploy through?` does something again and again while the chat is open. Waiting uses no credit, and you can go on talking meanwhile.
 - `/bg` keeps a job running while you open another chat. `/resume` lists every chat and what each one is doing. `/resume invoice` finds an old one by what was said in it.
 - `/btw` asks a side question while the work keeps going. `/agents` shows the helpers azet started and lets you message them.
+- `/phone` continues the chat on your phone: point the camera at the code. `/share` makes a link that lets somebody read the chat for 30 days. Both are encrypted on your computer, and the key is never sent to our server.
 - `/rewind` goes back to an earlier message, and can take your files back with it. `/fork` continues in a copy.
 - `/model` switches models in the middle of a chat.
 
@@ -83,11 +84,12 @@ azet from claude                  # carry on your last Claude Code chat in this 
 azet servers                      # servers that stay on when azet is closed: start shop "npm run dev", log, stop
 ```
 
+- `/cloud add tests for the payments` hands a job to AZET's cloud, with a copy of what is committed here. It goes on with your laptop closed, and what it commits comes back as a new branch. It needs no GitHub. [What the cloud has](https://azet.io/products/harness-code#away)
 - azet reads `AGENTS.md` and `CLAUDE.md`, and the skills, commands and helpers in `.claude`. MCP servers and hooks that a repository brings run once you've seen them and said yes: `azet trust`. The checkout of a pull request is asked about separately.
 - What your team lists under `deny` and `ask` in `.claude/settings.json` holds here too, and a helper has only the tools its page gives it. `allow` isn't taken over: that's for you to decide.
 - It tries out the pages it builds, with the Chrome or Edge on your computer: as wide as a phone or a computer, clicking and typing the way a visitor would. It finds buttons that something else covers, buttons that do nothing, and errors that never show on the page.
 - It never merges or approves. While a pull request is quiet, `azet watch` uses no credit.
-- On GitLab, `azet pr` opens a merge request and `azet review 12` reads one, with nothing else to install. `azet watch` is for GitHub. To have every merge request reviewed: [.gitlab-ci.yml](https://azet.io/products/harness-code#auto)
+- On GitLab, `azet pr` opens a merge request and `azet review 12` reads one, with nothing else to install. `azet watch` works there once you're signed in to `glab`. To have every merge request reviewed: [.gitlab-ci.yml](https://azet.io/products/harness-code#auto)
 - Keep a `REVIEW.md` on your default branch to say what a review should look at.
 - `/security-review` looks only for what somebody could do harm with in your changes. Where it can, it tries that on your computer.
 - In Zed, JetBrains IDEs and Neovim, `azet acp` works inside the editor: each file it reads, each change and the output of each command show up there. [How to set it up](https://azet.io/integrations#editor)
@@ -136,10 +138,10 @@ azet never does these four things unless you ask for them: pay or order somethin
 
 Keys and passwords, azet's own and your project's, are hidden before a model reads the file or output they appear in. When azet edits a line of your `.env` or uses it in a command, it puts the real value back.
 
-- Your rules for what may run and what never may: `~/.config/azet/policy.json`. With `"hosts": ["registry.npmjs.org", "*.github.com"]` in it, `azet --sandbox` connects to those hosts only. The `allowedDomains` you have for Claude Code count too. On Windows only azet's own tools keep to the list.
+- Your rules for what may run and what never may: `~/.config/azet/policy.json`. With `"hosts": ["registry.npmjs.org", "*.github.com"]` in it, `azet --sandbox` connects to those hosts only. The `allowedDomains` you have for Claude Code count too. On Windows, a program that ignores `HTTPS_PROXY` isn't stopped.
 - Instructions for a folder: `AGENTS.md`
 - Your MCP servers: `azet mcp` tries each one. azet can also write a short program that calls them many times over, like sixty orders looked up and added in one go
-- Your hooks, in Claude Code's format: `~/.config/azet/hooks.json`. A hook can stop a step, rewrite it (`updatedInput`), have you asked first or add to it
+- Your hooks, in Claude Code's format: `~/.config/azet/hooks.json`. A hook is a command, an address or a question to the model. It can stop a step, rewrite it (`updatedInput`), have you asked first or add to it
 - On a company network: azet goes through `HTTPS_PROXY` and trusts the certificates your computer trusts
 - Keys in environment variables stay out of the shell. Name the ones a command needs: `AZET_ENV=NPM_TOKEN azet`
 - For scripts: `azet -p --json` streams events, and `azet -p --schema shape.json` answers in JSON that matches your schema
