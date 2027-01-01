@@ -141,7 +141,7 @@ Keys and passwords, azet's own and your project's, are hidden before a model rea
 - Your rules for what may run and what never may: `~/.config/azet/policy.json`. With `"hosts": ["registry.npmjs.org", "*.github.com"]` in it, `azet --sandbox` connects to those hosts only. The `allowedDomains` you have for Claude Code count too. On Windows, a program that ignores `HTTPS_PROXY` isn't stopped.
 - Instructions for a folder: `AGENTS.md`
 - Your MCP servers: `azet mcp` tries each one. azet can also write a short program that calls them many times over, like sixty orders looked up and added in one go
-- Your hooks, in Claude Code's format: `~/.config/azet/hooks.json`. A hook is a command, an address or a question to the model. It can stop a step, rewrite it (`updatedInput`), have you asked first or add to it
+- Your hooks, in Claude Code's format: `~/.config/azet/hooks.json`. A hook is a command, an address, a tool of an MCP server, a question to the model or a helper that checks for itself. It can stop a step, rewrite it (`updatedInput`), have you asked first or add to it
 - On a company network: azet goes through `HTTPS_PROXY` and trusts the certificates your computer trusts
 - Keys in environment variables stay out of the shell. Name the ones a command needs: `AZET_ENV=NPM_TOKEN azet`
 - For scripts: `azet -p --json` streams events, and `azet -p --schema shape.json` answers in JSON that matches your schema

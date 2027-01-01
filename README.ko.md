@@ -144,7 +144,7 @@ azet 의 키와 내 프로젝트의 키 · 비밀번호는 모델이 읽기 전�
 - 해도 되는 것과 절대 안 되는 것 정하기: `~/.config/azet/policy.json`. 여기에 `"hosts": ["registry.npmjs.org", "*.github.com"]` 을 적으면 `azet --sandbox` 는 그 주소에만 접속해요. Claude Code 에 적어 둔 `allowedDomains` 도 지켜요. 윈도우에서는 `HTTPS_PROXY` 를 따르지 않는 프로그램까지는 막지 못해요.
 - 폴더마다 일하는 법: `AGENTS.md`
 - 내 도구 서버(MCP): `azet mcp`
-- 훅은 Claude Code 형식 그대로: `~/.config/azet/hooks.json`. 명령, 주소, 모델에게 묻는 말 가운데 무엇이든 훅이 돼요. 단계를 막거나, 고쳐 쓰거나(`updatedInput`), 먼저 여쭤보게 하거나, 말을 보탤 수 있어요
+- 훅은 Claude Code 형식 그대로: `~/.config/azet/hooks.json`. 명령, 주소, MCP 서버의 도구, 모델에게 묻는 말, 직접 확인하는 도우미 가운데 무엇이든 훅이 돼요. 단계를 막거나, 고쳐 쓰거나(`updatedInput`), 먼저 여쭤보게 하거나, 말을 보탤 수 있어요
 - 회사 네트워크에서는 `HTTPS_PROXY` 를 거쳐 나가고, 컴퓨터가 믿는 인증서를 믿어요
 - 환경 변수에 든 키는 셸에서 빼 둬요. 명령에 필요한 것은 이름을 적어 주세요: `AZET_ENV=NPM_TOKEN azet`
 - 우리에게 오는 것은 쓴 횟수와, 이름 · 주소 · 숫자를 가린 오류 문구뿐이에요. 하신 말과 파일은 보내지 않아요. 끄기: `azet telemetry off`
