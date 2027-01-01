@@ -33,7 +33,7 @@ Your computer stays awake while azet works. It never pays, sends or permanently 
 |---|---|---|
 | Mac | [azet.pkg](https://azet.io/get/harness?on=mac) | `curl -fsSL https://azet.io/install.sh \| sh` |
 | Windows | [azet-setup.exe](https://azet.io/get/harness?on=win) | `irm https://azet.io/install.ps1 \| iex` |
-| Linux | | `curl -fsSL https://azet.io/install.sh \| sh` |
+| Linux, WSL | | `curl -fsSL https://azet.io/install.sh \| sh` |
 
 Homebrew: `brew install azet-llc/tap/azet`. npm: `npm install -g azet-cli`, or `npx azet-cli` to try it.
 
@@ -87,6 +87,7 @@ azet servers                      # servers that stay on when azet is closed: st
 - What your team lists under `deny` and `ask` in `.claude/settings.json` holds here too, and a helper has only the tools its page gives it. `allow` isn't taken over: that's for you to decide.
 - It tries out the pages it builds, with the Chrome or Edge on your computer: as wide as a phone or a computer, clicking and typing the way a visitor would. It finds buttons that something else covers, buttons that do nothing, and errors that never show on the page.
 - It never merges or approves. While a pull request is quiet, `azet watch` uses no credit.
+- On GitLab, `azet pr` opens a merge request and `azet review 12` reads one, with nothing else to install. `azet watch` is for GitHub. To have every merge request reviewed: [.gitlab-ci.yml](https://azet.io/products/harness-code#auto)
 - Keep a `REVIEW.md` on your default branch to say what a review should look at.
 - `/security-review` looks only for what somebody could do harm with in your changes. Where it can, it tries that on your computer.
 - On GitHub Actions, `uses: azet-llc/azet-action@v1` reviews every new pull request, or does a job in your own words. [azet-action](https://github.com/azet-llc/azet-action)

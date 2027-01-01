@@ -33,7 +33,7 @@ azet 이 일하는 동안에는 컴퓨터가 잠들지 않아요. 결제, 발송
 |---|---|---|
 | Mac | [azet.pkg](https://azet.io/get/harness?on=mac) | `curl -fsSL https://azet.io/install.sh \| sh` |
 | Windows | [azet-setup.exe](https://azet.io/get/harness?on=win) | `irm https://azet.io/install.ps1 \| iex` |
-| Linux | | `curl -fsSL https://azet.io/install.sh \| sh` |
+| Linux, WSL | | `curl -fsSL https://azet.io/install.sh \| sh` |
 
 Homebrew: `brew install azet-llc/tap/azet`. npm: `npm install -g azet-cli`, 한번 써 보려면 `npx azet-cli`.
 
@@ -89,6 +89,7 @@ azet servers                      # azet 을 닫아도 남는 서버: start shop
 - 팀이 `.claude/settings.json` 의 `deny` 와 `ask` 에 적어 둔 것을 지켜요. 도우미는 제 파일에 적힌 도구만 써요. `allow` 는 가져오지 않아요. 허락은 직접 하시면 돼요.
 - 만든 화면은 이 컴퓨터의 Chrome 이나 Edge 로 직접 눌러 봐요. 폰 크기와 컴퓨터 크기로 열어 손님이 하듯 누르고 적으면서, 덮여서 안 눌리는 단추, 눌러도 아무 일이 없는 단추, 화면에 안 보이는 오류를 찾아요.
 - 병합과 승인은 하지 않아요. 풀 리퀘스트가 조용하면 `azet watch` 는 크레딧을 쓰지 않아요.
+- GitLab 에서는 `azet pr` 이 병합 요청을 올리고 `azet review 12` 가 그것을 읽어요. 따로 깔 것은 없어요. `azet watch` 는 GitHub 에서만 돼요. 병합 요청마다 검토를 받으려면: [.gitlab-ci.yml](https://azet.io/products/harness-code-ko#auto)
 - 검토할 때 볼 것은 기본 브랜치의 `REVIEW.md` 에 적어 두세요.
 - `/security-review` 는 바뀐 것에서 남이 해를 끼칠 수 있는 곳만 찾아요. 될 수 있으면 내 컴퓨터에서 직접 해 봐요.
 - GitHub Actions 에서는 `uses: azet-llc/azet-action@v1` 한 줄이면 새 풀 리퀘스트마다 검토해요. 하고 싶은 말을 적으면 다른 일도 해요. [azet-action](https://github.com/azet-llc/azet-action/blob/main/README.ko.md)
