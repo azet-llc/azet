@@ -1,12 +1,12 @@
 // The library of npm/, against an azet that only says what it was started with: node test/sdk.mjs
 import assert from 'node:assert/strict'
-import { chmodSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
+import { chmodSync, copyFileSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { azet } from '../npm/sdk.mjs'
 
 const home = mkdtempSync(join(tmpdir(), 'azet-')), at = join(home, 'versions/1'); for (const d of ['bin', 'app']) mkdirSync(join(at, d), { recursive: true }); writeFileSync(join(home, 'current'), '1')
-writeFileSync(join(at, 'bin/azet-agent'), `#!/bin/sh\nexec "${process.execPath}" "$@"\n`); chmodSync(join(at, 'bin/azet-agent'), 0o755)
+if (process.platform === 'win32') copyFileSync(process.execPath, join(at, 'bin/azet-agent.exe')); else { writeFileSync(join(at, 'bin/azet-agent'), `#!/bin/sh\nexec "${process.execPath}" "$@"\n`); chmodSync(join(at, 'bin/azet-agent'), 0o755) }
 writeFileSync(join(at, 'app/azet.mjs'), `
 import { readFileSync } from 'node:fs'
 const args = process.argv.slice(2), has = (f) => args.includes(f), put = (e) => console.log(JSON.stringify(e)), at = args.indexOf('--'), task = at < 0 ? readFileSync(0, 'utf8') : args[at + 1]
