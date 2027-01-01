@@ -26,8 +26,18 @@
   "bin": {
     "azet": "azet.js"
   },
+  "exports": {
+    ".": {
+      "types": "./sdk.d.mts",
+      "default": "./sdk.mjs"
+    },
+    "./package.json": "./package.json"
+  },
+  "types": "./sdk.d.mts",
   "files": [
     "azet.js",
+    "sdk.mjs",
+    "sdk.d.mts",
     "LICENSE"
   ],
   "engines": {
