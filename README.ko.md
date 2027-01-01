@@ -84,6 +84,7 @@ azet servers                      # azet 을 닫아도 남는 서버: start shop
 ```
 
 - `AGENTS.md` 와 `CLAUDE.md`, `.claude` 의 스킬 · 명령 · 도우미를 읽어요. 저장소에 든 MCP 서버와 훅은 한 번 보고 켜요: `azet trust`. 풀 리퀘스트를 꺼낸 작업본은 따로 여쭤봐요.
+- 팀이 `.claude/settings.json` 의 `deny` 와 `ask` 에 적어 둔 것을 지켜요. 도우미는 제 파일에 적힌 도구만 써요. `allow` 는 가져오지 않아요. 허락은 직접 하시면 돼요.
 - 병합과 승인은 하지 않아요. 풀 리퀘스트가 조용하면 `azet watch` 는 크레딧을 쓰지 않아요.
 - 검토할 때 볼 것은 기본 브랜치의 `REVIEW.md` 에 적어 두세요.
 - GitHub Actions 에서 새 풀 리퀘스트마다 검토를 받을 수 있어요. [설정 파일](https://azet.io/products/harness-code-ko#auto)을 그대로 복사하세요.
@@ -134,8 +135,11 @@ azet 의 키와 내 프로젝트의 키 · 비밀번호는 모델이 읽기 전�
 - 폴더마다 일하는 법: `AGENTS.md`
 - 내 도구 서버(MCP): `azet mcp`
 - 훅은 Claude Code 형식 그대로: `~/.config/azet/hooks.json`. 단계를 막거나, 고쳐 쓰거나(`updatedInput`), 먼저 여쭤보게 하거나, 말을 보탤 수 있어요
+- 회사 네트워크에서는 `HTTPS_PROXY` 를 거쳐 나가고, 컴퓨터가 믿는 인증서를 믿어요
 - 환경 변수에 든 키는 셸에서 빼 둬요. 명령에 필요한 것은 이름을 적어 주세요: `AZET_ENV=NPM_TOKEN azet`
 - 우리에게 오는 것은 쓴 횟수와, 이름 · 주소 · 숫자를 가린 오류 문구뿐이에요. 하신 말과 파일은 보내지 않아요. 끄기: `azet telemetry off`
+
+쓰는 법이 궁금하면 azet 에게 물어보세요. 무엇이 되고 안 되는지 알고 있어요. 안 되는 것이나 바라는 것은 대화에서 `/feedback`, 터미널에서 `azet feedback` 으로 보내 주세요.
 
 하루에 한 번 스스로 새 판으로 바뀌어요(`AZET_NO_UPDATE=1` 로 꺼요). 지우기: `azet uninstall`
 
