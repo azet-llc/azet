@@ -1,0 +1,11 @@
+blank_issues_enabled: true
+contact_links:
+  - name: A security problem · 보안 문제
+    url: https://github.com/azet-llc/azet/security/advisories/new
+    about: Please don't open an issue for it. Only we can read what you write there. 이슈로 올리지 말고 여기에 적어 주세요. 저희만 볼 수 있어요
+  - name: Account, plan or payment · 계정, 요금제, 결제
+    url: https://azet.io/contact
+    about: Issues are public. Write to us instead. 이슈는 누구나 볼 수 있으니 저희에게 바로 보내 주세요
+  - name: Guide for developers · 개발자 안내서
+    url: https://azet.io/products/harness-code
+    about: Every command, with examples. 명령과 예시가 다 있어요

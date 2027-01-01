@@ -1,0 +1,14 @@
+name: Something is missing · 있었으면 하는 것
+description: What azet should be able to do
+labels: [enhancement]
+body:
+  - type: textarea
+    id: work
+    attributes:
+      label: What were you trying to get done? · 어떤 일을 하려던 중이었나요?
+      description: The work itself tells us more than the feature. 기능 이름보다 하려던 일이 저희에게 더 도움이 돼요
+    validations: { required: true }
+  - type: textarea
+    id: now
+    attributes:
+      label: How do you do it now? · 지금은 어떻게 하세요?

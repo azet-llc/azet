@@ -1,0 +1,25 @@
+name: Something is wrong · 안 되는 것이 있어요
+description: azet did something it shouldn't, or didn't do what it should
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Quicker from a terminal: `azet feedback "what happened"`. 터미널에서 더 빨라요: `azet feedback "글"`
+        Please leave out keys, passwords and other people's data. 키, 비밀번호, 남의 정보는 빼고 적어 주세요.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect? · 무슨 일이 있었고, 어떻게 됐어야 하나요?
+    validations: { required: true }
+  - type: textarea
+    id: how
+    attributes:
+      label: How can we see it ourselves? · 저희가 똑같이 보려면 어떻게 하면 되나요?
+      description: The words or the command you typed, and what kind of folder it was. 치신 말이나 명령, 어떤 폴더였는지
+  - type: textarea
+    id: doctor
+    attributes:
+      label: What `azet doctor` says · `azet doctor` 가 말하는 것
+      render: text
+    validations: { required: true }
