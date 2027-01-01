@@ -92,6 +92,7 @@ azet servers                      # azet 을 닫아도 남는 서버: start shop
 - GitLab 에서는 `azet pr` 이 병합 요청을 올리고 `azet review 12` 가 그것을 읽어요. 따로 깔 것은 없어요. `azet watch` 는 GitHub 에서만 돼요. 병합 요청마다 검토를 받으려면: [.gitlab-ci.yml](https://azet.io/products/harness-code-ko#auto)
 - 검토할 때 볼 것은 기본 브랜치의 `REVIEW.md` 에 적어 두세요.
 - `/security-review` 는 바뀐 것에서 남이 해를 끼칠 수 있는 곳만 찾아요. 될 수 있으면 내 컴퓨터에서 직접 해 봐요.
+- Zed, 젯브레인, Neovim 에서는 `azet acp` 로 편집기 안에서 일해요. 읽는 파일, 고친 곳, 명령의 출력이 그 자리에 보여요. [넣는 법](https://azet.io/integrations#editor)
 - GitHub Actions 에서는 `uses: azet-llc/azet-action@v1` 한 줄이면 새 풀 리퀘스트마다 검토해요. 하고 싶은 말을 적으면 다른 일도 해요. [azet-action](https://github.com/azet-llc/azet-action/blob/main/README.ko.md)
 - 일 하나에 쓸 크레딧을 정할 수 있어요: `azet -p --max-credits 50 "…"`. 다 쓰면 무엇을 했고 무엇이 남았는지 말해요.
 - 내 프로그램에서도 불러요: `npm install azet-cli` 뒤에 `import { azet } from 'azet-cli'`, `await azet('…')`. [쓰는 법](npm/README.md#in-your-own-program)

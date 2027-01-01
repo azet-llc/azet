@@ -90,6 +90,7 @@ azet servers                      # servers that stay on when azet is closed: st
 - On GitLab, `azet pr` opens a merge request and `azet review 12` reads one, with nothing else to install. `azet watch` is for GitHub. To have every merge request reviewed: [.gitlab-ci.yml](https://azet.io/products/harness-code#auto)
 - Keep a `REVIEW.md` on your default branch to say what a review should look at.
 - `/security-review` looks only for what somebody could do harm with in your changes. Where it can, it tries that on your computer.
+- In Zed, JetBrains IDEs and Neovim, `azet acp` works inside the editor: each file it reads, each change and the output of each command show up there. [How to set it up](https://azet.io/integrations#editor)
 - On GitHub Actions, `uses: azet-llc/azet-action@v1` reviews every new pull request, or does a job in your own words. [azet-action](https://github.com/azet-llc/azet-action)
 - One task can have a limit: `azet -p --max-credits 50 "…"`. At the limit azet says what is done and what is left.
 
