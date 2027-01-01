@@ -82,6 +82,7 @@ azet servers                      # servers that stay on when azet is closed: st
 ```
 
 - azet reads `AGENTS.md` and `CLAUDE.md`, and the skills, commands and helpers in `.claude`. MCP servers and hooks that a repository brings run once you've seen them and said yes: `azet trust`. The checkout of a pull request is asked about separately.
+- What your team lists under `deny` and `ask` in `.claude/settings.json` holds here too, and a helper has only the tools its page gives it. `allow` isn't taken over: that's for you to decide.
 - It never merges or approves. While a pull request is quiet, `azet watch` uses no credit.
 - Keep a `REVIEW.md` on your default branch to say what a review should look at.
 - On GitHub Actions, azet can review every new pull request. The [workflow](https://azet.io/products/harness-code#auto) is ready to copy.
@@ -132,9 +133,12 @@ Keys and passwords, azet's own and your project's, are hidden before a model rea
 - Instructions for a folder: `AGENTS.md`
 - Your MCP servers: `azet mcp` tries each one. azet can also write a short program that calls them many times over, like sixty orders looked up and added in one go
 - Your hooks, in Claude Code's format: `~/.config/azet/hooks.json`. A hook can stop a step, rewrite it (`updatedInput`), have you asked first or add to it
+- On a company network: azet goes through `HTTPS_PROXY` and trusts the certificates your computer trusts
 - Keys in environment variables stay out of the shell. Name the ones a command needs: `AZET_ENV=NPM_TOKEN azet`
 - For scripts: `azet -p --json` streams events, and `azet -p --schema shape.json` answers in JSON that matches your schema
 - What we receive: usage counts, and error messages with names, addresses and numbers masked. Never your words or files. Turn it off with `azet telemetry off`
+
+Not sure how something works? Ask azet: it knows what it can do and what it can't. Something wrong or missing? `/feedback` in a chat or `azet feedback` in a terminal, and your words reach us.
 
 azet updates itself once a day (`AZET_NO_UPDATE=1` turns that off). To remove it: `azet uninstall`.
 
