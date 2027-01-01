@@ -1,0 +1,33 @@
+# azet on npm (azet-cli) is a small launcher. It carries the number of the azet that everybody gets: as soon as a pre-release becomes the release, the launcher follows.
+# No token lies here: npm trusts this workflow of this repository, and the package shows where it was built.
+name: npm
+on:
+  release:
+    types: [released]
+  workflow_dispatch:
+    inputs:
+      version:
+        description: The version to put out, such as 3.6.0
+        required: true
+permissions:
+  contents: read
+  id-token: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: npm
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+      - run: npm version "${TAG#v}" --no-git-tag-version --allow-same-version
+        env:
+          TAG: ${{ github.event.release.tag_name || inputs.version }}
+      - run: npm publish

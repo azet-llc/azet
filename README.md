@@ -35,7 +35,7 @@ Your computer stays awake while azet works. It never pays, sends or permanently 
 | Windows | [azet-setup.exe](https://azet.io/get/harness?on=win) | `irm https://azet.io/install.ps1 \| iex` |
 | Linux | | `curl -fsSL https://azet.io/install.sh \| sh` |
 
-Homebrew: `brew install azet-llc/tap/azet`
+Homebrew: `brew install azet-llc/tap/azet`. npm: `npm install -g azet-cli`, or `npx azet-cli` to try it.
 
 It installs into your home folder without a password. You don't need an account to start: the first run comes with a small free credit, once per network. If you'd rather have a window, a built-in browser and your phone along, get [AZET Desktop](https://azet.io/download).
 
@@ -49,6 +49,7 @@ azet -c                           # continue the last chat in this folder
 azet diff | undo | redo           # show the last changes here, undo them, redo them
 azet review                       # review the changes here without touching anything
 azet -w login-fix                 # work in a Git checkout of its own, so jobs side by side never mix
+azet --add-dir ../api             # open another folder too
 azet --read-only                  # look but change nothing
 azet --sandbox                    # change files in this folder only
 azet doctor                       # check that everything works
@@ -85,7 +86,9 @@ azet servers                      # servers that stay on when azet is closed: st
 - What your team lists under `deny` and `ask` in `.claude/settings.json` holds here too, and a helper has only the tools its page gives it. `allow` isn't taken over: that's for you to decide.
 - It never merges or approves. While a pull request is quiet, `azet watch` uses no credit.
 - Keep a `REVIEW.md` on your default branch to say what a review should look at.
-- On GitHub Actions, azet can review every new pull request. The [workflow](https://azet.io/products/harness-code#auto) is ready to copy.
+- `/security-review` looks only for what somebody could do harm with in your changes. Where it can, it tries that on your computer.
+- On GitHub Actions, `uses: azet-llc/azet-action@v1` reviews every new pull request, or does a job in your own words. [azet-action](https://github.com/azet-llc/azet-action)
+- One task can have a limit: `azet -p --max-credits 50 "…"`. At the limit azet says what is done and what is left.
 
 ## Smarter every day
 
@@ -140,7 +143,7 @@ Keys and passwords, azet's own and your project's, are hidden before a model rea
 
 Not sure how something works? Ask azet: it knows what it can do and what it can't. Something wrong or missing? `/feedback` in a chat or `azet feedback` in a terminal, and your words reach us.
 
-azet updates itself once a day (`AZET_NO_UPDATE=1` turns that off). To remove it: `azet uninstall`.
+azet updates itself (`AZET_NO_UPDATE=1` turns that off). It installs only what AZET has signed, and goes back by itself from a version that turns out to have a mistake. [What changed in each version](https://github.com/azet-llc/azet/releases). To remove it: `azet uninstall`.
 
 This repository holds release downloads only. azet is proprietary software of AZET LLC (see `LICENSE`). Notices for the open-source software inside are in `NOTICES.txt` in the installation folder.
 

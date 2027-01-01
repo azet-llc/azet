@@ -35,7 +35,7 @@ azet 이 일하는 동안에는 컴퓨터가 잠들지 않아요. 결제, 발송
 | Windows | [azet-setup.exe](https://azet.io/get/harness?on=win) | `irm https://azet.io/install.ps1 \| iex` |
 | Linux | | `curl -fsSL https://azet.io/install.sh \| sh` |
 
-Homebrew: `brew install azet-llc/tap/azet`
+Homebrew: `brew install azet-llc/tap/azet`. npm: `npm install -g azet-cli`, 한번 써 보려면 `npx azet-cli`.
 
 내 홈 폴더에만 설치되고 비밀번호를 묻지 않아요. 처음에는 가입 없이 작은 무료 크레딧으로 시작해요(네트워크마다 한 번). 창으로 쓰고 싶으면 [AZET Desktop](https://azet.io/download)을 받으세요. 브라우저가 들어 있고 폰에서도 이어져요.
 
@@ -51,6 +51,7 @@ azet -c                           # 이 폴더의 마지막 대화 이어서 하
 azet diff | undo | redo           # 마지막에 바뀐 것 보기 | 되돌리기 | 다시 하기
 azet review                       # 바뀐 것을 검토만 하기
 azet -w login-fix                 # Git 작업본을 따로 꺼내서 하기(동시에 시켜도 안 섞여요)
+azet --add-dir ../api             # 다른 폴더도 같이 열기
 azet --read-only                  # 보기만 하고 아무것도 안 바꾸기
 azet --sandbox                    # 이 폴더 안의 파일만 바꾸기
 azet doctor                       # 모두 괜찮은지 살펴보기
@@ -87,7 +88,9 @@ azet servers                      # azet 을 닫아도 남는 서버: start shop
 - 팀이 `.claude/settings.json` 의 `deny` 와 `ask` 에 적어 둔 것을 지켜요. 도우미는 제 파일에 적힌 도구만 써요. `allow` 는 가져오지 않아요. 허락은 직접 하시면 돼요.
 - 병합과 승인은 하지 않아요. 풀 리퀘스트가 조용하면 `azet watch` 는 크레딧을 쓰지 않아요.
 - 검토할 때 볼 것은 기본 브랜치의 `REVIEW.md` 에 적어 두세요.
-- GitHub Actions 에서 새 풀 리퀘스트마다 검토를 받을 수 있어요. [설정 파일](https://azet.io/products/harness-code-ko#auto)을 그대로 복사하세요.
+- `/security-review` 는 바뀐 것에서 남이 해를 끼칠 수 있는 곳만 찾아요. 될 수 있으면 내 컴퓨터에서 직접 해 봐요.
+- GitHub Actions 에서는 `uses: azet-llc/azet-action@v1` 한 줄이면 새 풀 리퀘스트마다 검토해요. 하고 싶은 말을 적으면 다른 일도 해요. [azet-action](https://github.com/azet-llc/azet-action/blob/main/README.ko.md)
+- 일 하나에 쓸 크레딧을 정할 수 있어요: `azet -p --max-credits 50 "…"`. 다 쓰면 무엇을 했고 무엇이 남았는지 말해요.
 
 ## 날마다 더 똑똑해져요
 
@@ -141,7 +144,7 @@ azet 의 키와 내 프로젝트의 키 · 비밀번호는 모델이 읽기 전�
 
 쓰는 법이 궁금하면 azet 에게 물어보세요. 무엇이 되고 안 되는지 알고 있어요. 안 되는 것이나 바라는 것은 대화에서 `/feedback`, 터미널에서 `azet feedback` 으로 보내 주세요.
 
-하루에 한 번 스스로 새 판으로 바뀌어요(`AZET_NO_UPDATE=1` 로 꺼요). 지우기: `azet uninstall`
+새 버전으로 스스로 바뀌어요(`AZET_NO_UPDATE=1` 로 꺼요). AZET 이 서명한 것만 받고, 문제가 생긴 버전은 저절로 앞 버전으로 되돌려요. [버전마다 바뀐 것](https://github.com/azet-llc/azet/releases). 지우기: `azet uninstall`
 
 이 저장소에는 내려받는 파일만 있어요. azet 은 AZET LLC 의 소프트웨어예요(`LICENSE`). 안에 든 오픈소스의 고지는 설치 폴더의 `NOTICES.txt` 에 있어요.
 

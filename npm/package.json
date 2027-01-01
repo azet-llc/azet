@@ -1,0 +1,36 @@
+{
+  "name": "azet-cli",
+  "version": "3.5.7",
+  "description": "The AI agent for your terminal. It works in your repository, opens and reviews pull requests, and does the spreadsheets and paperwork too.",
+  "keywords": [
+    "ai",
+    "agent",
+    "ai-agent",
+    "coding-agent",
+    "cli",
+    "terminal",
+    "code-review",
+    "pull-request",
+    "mcp",
+    "automation"
+  ],
+  "homepage": "https://azet.io/products/harness-code",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/azet-llc/azet.git",
+    "directory": "npm"
+  },
+  "bugs": "https://github.com/azet-llc/azet/issues",
+  "author": "AZET LLC (https://azet.io)",
+  "license": "SEE LICENSE IN LICENSE",
+  "bin": {
+    "azet": "azet.js"
+  },
+  "files": [
+    "azet.js",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18"
+  }
+}
