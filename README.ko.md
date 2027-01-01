@@ -65,6 +65,7 @@ PDF, 한글(HWP · HWPX), 워드, 엑셀, 파워포인트 파일과 사진을 �
 
 - `/undo` 는 방금 한 일이 바꾼 파일을 이름을 바꾼 것 · 지운 것까지 되돌려요. `/diff` 로 보고 `/redo` 로 다시 해요. 일주일 동안 보관해요.
 - `/plan` 은 계획을 먼저 보여 주고, 좋다고 하신 뒤에 시작해요. `/goal` 은 정한 목표를 이룰 때까지 이어서 해요.
+- `/loop 10분마다 배포가 끝났는지 봐 줘` 는 대화를 열어 둔 동안 정한 시간마다 되풀이해요. 기다리는 동안에는 크레딧을 쓰지 않고, 그 사이에도 이야기할 수 있어요.
 - `/bg` 는 하던 일을 그대로 두고 다른 대화를 열어요. `/resume` 에 모든 대화와 지금 하는 일이 보이고, `/resume 견적서` 처럼 치면 지난 대화를 찾아요.
 - `/btw` 는 일하는 중에 잠깐 물어볼 때 써요. `/agents` 는 도우미가 무엇을 하는지 보여 주고, 더 시킬 수도 있어요.
 - `/rewind` 는 앞의 말로 돌아가요. 파일도 같이 되돌릴 수 있어요. `/fork` 는 복사본에서 이어 가요.
@@ -86,11 +87,13 @@ azet servers                      # azet 을 닫아도 남는 서버: start shop
 
 - `AGENTS.md` 와 `CLAUDE.md`, `.claude` 의 스킬 · 명령 · 도우미를 읽어요. 저장소에 든 MCP 서버와 훅은 한 번 보고 켜요: `azet trust`. 풀 리퀘스트를 꺼낸 작업본은 따로 여쭤봐요.
 - 팀이 `.claude/settings.json` 의 `deny` 와 `ask` 에 적어 둔 것을 지켜요. 도우미는 제 파일에 적힌 도구만 써요. `allow` 는 가져오지 않아요. 허락은 직접 하시면 돼요.
+- 만든 화면은 이 컴퓨터의 Chrome 이나 Edge 로 직접 눌러 봐요. 폰 크기와 컴퓨터 크기로 열어 손님이 하듯 누르고 적으면서, 덮여서 안 눌리는 단추, 눌러도 아무 일이 없는 단추, 화면에 안 보이는 오류를 찾아요.
 - 병합과 승인은 하지 않아요. 풀 리퀘스트가 조용하면 `azet watch` 는 크레딧을 쓰지 않아요.
 - 검토할 때 볼 것은 기본 브랜치의 `REVIEW.md` 에 적어 두세요.
 - `/security-review` 는 바뀐 것에서 남이 해를 끼칠 수 있는 곳만 찾아요. 될 수 있으면 내 컴퓨터에서 직접 해 봐요.
 - GitHub Actions 에서는 `uses: azet-llc/azet-action@v1` 한 줄이면 새 풀 리퀘스트마다 검토해요. 하고 싶은 말을 적으면 다른 일도 해요. [azet-action](https://github.com/azet-llc/azet-action/blob/main/README.ko.md)
 - 일 하나에 쓸 크레딧을 정할 수 있어요: `azet -p --max-credits 50 "…"`. 다 쓰면 무엇을 했고 무엇이 남았는지 말해요.
+- 내 프로그램에서도 불러요: `npm install azet-cli` 뒤에 `import { azet } from 'azet-cli'`, `await azet('…')`. [쓰는 법](npm/README.md#in-your-own-program)
 
 ## 날마다 더 똑똑해져요
 
@@ -134,7 +137,7 @@ azet --model openai/gpt-6.2-sol   # 이 대화는 이 모델로
 
 azet 의 키와 내 프로젝트의 키 · 비밀번호는 모델이 읽기 전에 가려요. `.env` 의 그 줄을 고치거나 명령에 쓸 때는 azet 이 진짜 값을 넣어요.
 
-- 해도 되는 것과 절대 안 되는 것 정하기: `~/.config/azet/policy.json`
+- 해도 되는 것과 절대 안 되는 것 정하기: `~/.config/azet/policy.json`. 여기에 `"hosts": ["registry.npmjs.org", "*.github.com"]` 을 적으면 `azet --sandbox` 는 그 주소에만 접속해요. Claude Code 에 적어 둔 `allowedDomains` 도 지켜요. 윈도우에서는 azet 의 도구만 지켜요.
 - 폴더마다 일하는 법: `AGENTS.md`
 - 내 도구 서버(MCP): `azet mcp`
 - 훅은 Claude Code 형식 그대로: `~/.config/azet/hooks.json`. 단계를 막거나, 고쳐 쓰거나(`updatedInput`), 먼저 여쭤보게 하거나, 말을 보탤 수 있어요

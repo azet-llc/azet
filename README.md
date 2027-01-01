@@ -63,6 +63,7 @@ Type `/` in a chat to see all the commands. The ones you'll use most:
 
 - `/undo` puts back every file the last job changed, even renamed or deleted ones. `/diff` shows the changes, `/redo` brings them back. Kept for a week.
 - `/plan` shows you the plan and waits for your OK before anything changes. `/goal` keeps working until the goal you set is met.
+- `/loop 10m is the deploy through?` does something again and again while the chat is open. Waiting uses no credit, and you can go on talking meanwhile.
 - `/bg` keeps a job running while you open another chat. `/resume` lists every chat and what each one is doing. `/resume invoice` finds an old one by what was said in it.
 - `/btw` asks a side question while the work keeps going. `/agents` shows the helpers azet started and lets you message them.
 - `/rewind` goes back to an earlier message, and can take your files back with it. `/fork` continues in a copy.
@@ -84,6 +85,7 @@ azet servers                      # servers that stay on when azet is closed: st
 
 - azet reads `AGENTS.md` and `CLAUDE.md`, and the skills, commands and helpers in `.claude`. MCP servers and hooks that a repository brings run once you've seen them and said yes: `azet trust`. The checkout of a pull request is asked about separately.
 - What your team lists under `deny` and `ask` in `.claude/settings.json` holds here too, and a helper has only the tools its page gives it. `allow` isn't taken over: that's for you to decide.
+- It tries out the pages it builds, with the Chrome or Edge on your computer: as wide as a phone or a computer, clicking and typing the way a visitor would. It finds buttons that something else covers, buttons that do nothing, and errors that never show on the page.
 - It never merges or approves. While a pull request is quiet, `azet watch` uses no credit.
 - Keep a `REVIEW.md` on your default branch to say what a review should look at.
 - `/security-review` looks only for what somebody could do harm with in your changes. Where it can, it tries that on your computer.
@@ -132,13 +134,14 @@ azet never does these four things unless you ask for them: pay or order somethin
 
 Keys and passwords, azet's own and your project's, are hidden before a model reads the file or output they appear in. When azet edits a line of your `.env` or uses it in a command, it puts the real value back.
 
-- Your rules for what may run and what never may: `~/.config/azet/policy.json`
+- Your rules for what may run and what never may: `~/.config/azet/policy.json`. With `"hosts": ["registry.npmjs.org", "*.github.com"]` in it, `azet --sandbox` connects to those hosts only. The `allowedDomains` you have for Claude Code count too. On Windows only azet's own tools keep to the list.
 - Instructions for a folder: `AGENTS.md`
 - Your MCP servers: `azet mcp` tries each one. azet can also write a short program that calls them many times over, like sixty orders looked up and added in one go
 - Your hooks, in Claude Code's format: `~/.config/azet/hooks.json`. A hook can stop a step, rewrite it (`updatedInput`), have you asked first or add to it
 - On a company network: azet goes through `HTTPS_PROXY` and trusts the certificates your computer trusts
 - Keys in environment variables stay out of the shell. Name the ones a command needs: `AZET_ENV=NPM_TOKEN azet`
 - For scripts: `azet -p --json` streams events, and `azet -p --schema shape.json` answers in JSON that matches your schema
+- In your own program: `npm install azet-cli`, then `import { azet } from 'azet-cli'` and `await azet('…')`. [How](npm/README.md#in-your-own-program)
 - What we receive: usage counts, and error messages with names, addresses and numbers masked. Never your words or files. Turn it off with `azet telemetry off`
 
 Not sure how something works? Ask azet: it knows what it can do and what it can't. Something wrong or missing? `/feedback` in a chat or `azet feedback` in a terminal, and your words reach us.
